@@ -18,3 +18,9 @@ http/http-client.private.env.json
 
 # Claude
 .claude/
+
+# Logging
+*.log
+
+# Mac
+.DS_Store
