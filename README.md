@@ -25,6 +25,7 @@ day-66-cafe-api/
 │       └── index.html     # Home page
 ├── http/
 │   └── cafes.http         # HTTP client test requests
+├── instance/              # Created at runtime (holds cafe.db, not committed)
 ├── run.py                 # Entry point
 └── requirements.txt
 ```
@@ -33,7 +34,7 @@ day-66-cafe-api/
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.10+ (developed on 3.14)
 
 ### Installation
 
@@ -49,20 +50,22 @@ python run.py
 
 The API will be available at `http://127.0.0.1:5000`.
 
+On first launch the app automatically creates the SQLite database at `instance/cafe.db` via `db.create_all()`, so no manual database setup is required.
+
 ## API Endpoints
 
-All endpoints are prefixed with `/cafe`.
+All cafe endpoints are prefixed with `/cafe`. The Swagger UI is served separately at `/apidocs`.
 
-| Method | Endpoint             | Description                          |
-|--------|----------------------|--------------------------------------|
-| GET    | `/cafe/`             | Home page (HTML)                     |
-| GET    | `/cafe/all`          | List all cafes                       |
-| GET    | `/cafe/all_pagination` | List cafes with pagination         |
-| GET    | `/cafe/random`       | Get a random cafe                    |
-| GET    | `/cafe/search`       | Search cafes by location             |
-| POST   | `/cafe/`             | Create a new cafe                    |
-| PATCH  | `/cafe/<id>`         | Update a cafe's coffee price         |
-| DELETE | `/cafe/<id>`         | Delete a cafe                        |
+| Method | Endpoint               | Description                  |
+|--------|------------------------|------------------------------|
+| GET    | `/cafe/`               | Home page (HTML)             |
+| GET    | `/cafe/all`            | List all cafes               |
+| GET    | `/cafe/all_pagination` | List cafes with pagination   |
+| GET    | `/cafe/random`         | Get a random cafe            |
+| GET    | `/cafe/search`         | Search cafes by location     |
+| POST   | `/cafe/`               | Create a new cafe            |
+| PATCH  | `/cafe/<id>`           | Update a cafe's coffee price |
+| DELETE | `/cafe/<id>`           | Delete a cafe                |
 
 ### Query Parameters
 
@@ -114,7 +117,7 @@ curl -X POST http://127.0.0.1:5000/cafe/ \
 
 **Search by location**
 ```bash
-curl http://127.0.0.1:5000/cafe/search?location=London
+curl "http://127.0.0.1:5000/cafe/search?location=London"
 ```
 
 **Update coffee price**
@@ -136,7 +139,6 @@ Interactive API documentation is available at:
 ```
 http://127.0.0.1:5000/apidocs
 ```
-
 ## Architecture
 
 The project uses a layered architecture:
@@ -150,9 +152,9 @@ The app is created via a factory function (`create_app`) in `cafeapp/__init__.py
 
 ## Dependencies
 
-| Package           | Version  | Purpose                        |
-|-------------------|----------|--------------------------------|
-| Flask             | 3.1.3    | Web framework                  |
-| flask_sqlalchemy  | 3.1.1    | SQLAlchemy integration         |
-| SQLAlchemy        | 2.0.51   | ORM and query builder          |
-| flasgger          | 0.9.7.1  | Swagger UI from docstrings     |
+| Package          | Version  | Purpose                    |
+|------------------|----------|----------------------------|
+| Flask            | 3.1.3    | Web framework              |
+| flask_sqlalchemy | 3.1.1    | SQLAlchemy integration     |
+| SQLAlchemy       | 2.0.51   | ORM and query builder      |
+| flasgger         | 0.9.7.1  | Swagger UI from docstrings |
