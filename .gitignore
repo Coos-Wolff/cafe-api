@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Flask instance data — database, secrets
+instance/
+
+# IntelliJ
+.idea/
+
+# HTTP client secrets (keep the public env, ignore private)
+http/http-client.private.env.json
+
+# Env files
+.env
+
+# Claude
+.claude/

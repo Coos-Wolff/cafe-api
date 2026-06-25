@@ -1,0 +1,93 @@
+### Home page (returns rendered HTML)
+GET {{host}}/cafe/
+
+### Get all cafes
+GET {{host}}/cafe/all
+
+### Get all cafes - paginated (defaults: page=1, per_page=2)
+GET {{host}}/cafe/all_pagination
+
+### Get all cafes - paginated, explicit page
+GET {{host}}/cafe/all_pagination?page=2&per_page=5
+
+### Get a random cafe
+GET {{host}}/cafe/random
+
+### Search by location
+GET {{host}}/cafe/search?location=London
+
+### Search by location - paginated
+GET {{host}}/cafe/search?location=London&page=1&per_page=5
+
+### Search - missing location (should return 400)
+GET {{host}}/cafe/search
+
+### Search - location with no matches (should return 404)
+GET {{host}}/cafe/search?location=Atlantis
+
+### POST create cafe
+POST {{host}}/cafe/
+Content-Type: application/json
+
+{
+  "name": "Cafe Central",
+  "map_url": "https://maps.example.com/central",
+  "img_url": "https://img.example.com/central.jpg",
+  "location": "London",
+  "seats": "20",
+  "has_toilet": true,
+  "has_wifi": true,
+  "has_sockets": true,
+  "can_take_calls": false,
+  "coffee_price": "£2.50"
+}
+
+### PATCH update coffee price for a cafe
+PATCH {{host}}/cafe/1
+Content-Type: application/json
+
+{
+  "coffee_price": "£4.00"
+}
+
+### PATCH - missing coffee_price (should return 400)
+PATCH {{host}}/cafe/1
+Content-Type: application/json
+
+{}
+
+### PATCH - cafe not found (should return 404)
+PATCH {{host}}/cafe/99999
+Content-Type: application/json
+
+{
+  "coffee_price": "£3.00"
+}
+
+### Step 1: Create cafe to delete (should return 201)
+POST {{host}}/cafe/
+Content-Type: application/json
+
+{
+  "name": "Cafe To Delete",
+  "map_url": "https://maps.example.com/delete",
+  "img_url": "https://img.example.com/delete.jpg",
+  "location": "London",
+  "seats": "10",
+  "has_toilet": false,
+  "has_wifi": false,
+  "has_sockets": false,
+  "can_take_calls": false,
+  "coffee_price": "£1.00"
+}
+
+> {%
+  client.global.set("delete_cafe_id", response.body.id);
+%}
+
+### Step 2: Delete the created cafe (should return 200)
+DELETE {{host}}/cafe/{{delete_cafe_id}}
+
+### DELETE - cafe not found (should return 404)
+DELETE {{host}}/cafe/99999
+

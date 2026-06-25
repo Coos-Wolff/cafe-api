@@ -1,0 +1,18 @@
+ * Serving Flask app 'DatabaseModel'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 298-274-410
+127.0.0.1 - - [24/Jun/2026 11:28:23] "GET /cafe/all HTTP/1.1" 200 -
+127.0.0.1 - - [24/Jun/2026 11:28:38] "GET /apidocs/ HTTP/1.1" 200 -
+127.0.0.1 - - [24/Jun/2026 11:28:51] "GET /apidocs HTTP/1.1" 308 -
+127.0.0.1 - - [24/Jun/2026 11:28:51] "GET /apidocs/ HTTP/1.1" 200 -
+127.0.0.1 - - [24/Jun/2026 11:28:52] "GET /flasgger_static/swagger-ui.css HTTP/1.1" 200 -
+127.0.0.1 - - [24/Jun/2026 11:28:52] "GET /flasgger_static/swagger-ui-bundle.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Jun/2026 11:28:52] "GET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Jun/2026 11:28:52] "GET /flasgger_static/lib/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Jun/2026 11:28:52] "GET /apispec_1.json HTTP/1.1" 200 -
+127.0.0.1 - - [24/Jun/2026 11:28:52] "GET /flasgger_static/favicon-32x32.png HTTP/1.1" 200 -
